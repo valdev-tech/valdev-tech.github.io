@@ -20,38 +20,34 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..800&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Ícones: Font Awesome Free 6.5.2 by @fontawesome — https://fontawesome.com — Licença: https://fontawesome.com/license/free (ícones CC BY 4.0) -->
-  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none">
-    <symbol id="i-arrow-left" viewBox="0 0 448 512"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></symbol>
-  </svg>
-  <header class="header scrolled">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="header dark scrolled">
     <div class="container header-inner">
-      <a href="./" class="logo" aria-label="ValDev — página inicial">
+      <a href="./" class="logo" aria-label="ValDev, página inicial">
         <svg class="logo-symbol" viewBox="0 0 251 186" aria-hidden="true"><path class="logo-v" d="M18 18 L80 168 L143 18"/><path class="logo-slash" d="M233 18 L168 168"/></svg><span class="logo-word">ValDev</span>
       </a>
-      <a href="./" class="btn btn-outline btn-sm"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg> Voltar ao site</a>
+      <a href="./" class="btn btn-secondary btn-sm">Voltar ao site</a>
     </div>
   </header>
 
-  <main class="section legal">
-    <div class="container container-narrow">
-      <span class="eyebrow">LGPD</span>
+  <main class="legal" id="conteudo">
+    <div class="container">
       <h1>Política de Privacidade</h1>
       <p class="legal-updated">Última atualização: 1º de novembro de 2026</p>
 
-      <p>
-        A <strong>ValDev — Soluções em Tecnologia</strong> respeita a sua privacidade. Esta política explica,
+      <p class="legal-intro">
+        A <strong>ValDev</strong> respeita a sua privacidade. Esta política explica,
         de forma simples, quais dados coletamos neste site, para que os usamos e quais são os seus direitos,
-        conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).
+        conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, a LGPD).
       </p>
 
       <h2>1. Quais dados coletamos</h2>
       <p>Coletamos apenas os dados que você nos envia voluntariamente pelo formulário de contato:</p>
-      <ul class="check-list">
+      <ul class="slash-list">
         <li>Nome;</li>
         <li>E-mail;</li>
         <li>WhatsApp/telefone (opcional);</li>
@@ -61,7 +57,7 @@
       <p>Se você entrar em contato pelo WhatsApp ou por e-mail, também teremos acesso aos dados que você compartilhar nesses canais.</p>
 
       <h2>2. Para que usamos os seus dados</h2>
-      <ul class="check-list">
+      <ul class="slash-list">
         <li>Responder ao seu contato e tirar suas dúvidas;</li>
         <li>Elaborar e enviar propostas e orçamentos que você solicitou;</li>
         <li>Manter o histórico do atendimento.</li>
@@ -79,11 +75,11 @@
 
       <h2>4. Serviços de terceiros</h2>
       <p>Para o site funcionar, usamos alguns serviços externos:</p>
-      <ul class="check-list">
-        <li><strong>Formspree</strong> — recebe as mensagens do formulário e as encaminha para o nosso e-mail;</li>
-        <li><strong>GitHub Pages</strong> — hospeda este site;</li>
-        <li><strong>Google Fonts</strong> — fornece as fontes (tipos de letra) do site;</li>
-        <li><strong>WhatsApp</strong> — quando você escolhe falar conosco por lá.</li>
+      <ul class="slash-list">
+        <li><strong>Formspree</strong>: recebe as mensagens do formulário e as encaminha para o nosso e-mail;</li>
+        <li><strong>GitHub Pages</strong>: hospeda este site;</li>
+        <li><strong>Google Fonts</strong>: fornece as fontes (tipos de letra) do site;</li>
+        <li><strong>WhatsApp</strong>: quando você escolhe falar conosco por lá.</li>
       </ul>
       <p>
         Esses serviços podem registrar dados técnicos da sua conexão, como o endereço IP e o tipo de navegador,
@@ -111,7 +107,7 @@
 
       <h2>8. Seus direitos</h2>
       <p>Conforme a LGPD, você pode, a qualquer momento:</p>
-      <ul class="check-list">
+      <ul class="slash-list">
         <li>Confirmar se tratamos seus dados e ter acesso a eles;</li>
         <li>Corrigir dados incompletos ou desatualizados;</li>
         <li>Pedir a exclusão dos seus dados;</li>
@@ -132,12 +128,17 @@
         A data da última atualização fica sempre indicada no topo desta página.
       </p>
 
-      <p class="legal-back"><a href="./" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg> Voltar ao site</a></p>
+      <p class="legal-back"><a href="./" class="text-link">Voltar ao site</a></p>
     </div>
   </main>
 
-  <footer class="footer">
-    <p class="copyright">© <span id="ano">2026</span> ValDev — Soluções em Tecnologia. Todos os direitos reservados.</p>
+  <footer class="footer dark">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© <span id="ano">2026</span> ValDev. Todos os direitos reservados.</p>
+        <a href="./">Voltar ao site</a>
+      </div>
+    </div>
   </footer>
   <script>document.getElementById('ano').textContent = new Date().getFullYear();</script>
 </body>
