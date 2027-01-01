@@ -773,13 +773,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: var(--whatsapp);
+  /* Verde escuro: o ícone branco fica com 5:1 de contraste (no verde claro seria 2:1) */
+  background: var(--whatsapp-dark);
   color: #fff;
   font-size: 1.75rem;
   box-shadow: 0 6px 20px rgba(10, 15, 27, 0.22);
   transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0.25s;
 }
-.whatsapp-float:hover { background: #1ebe5b; color: #fff; }
+.whatsapp-float:hover { background: #166534; color: #fff; }
 
 /* Com JavaScript, aparece só quando faz sentido (regra em script.js) */
 .js .whatsapp-float:not(.is-shown) {
