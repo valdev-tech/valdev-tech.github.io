@@ -1,3 +1,12 @@
+/*
+ * Quando mostrar o botão flutuante do WhatsApp.
+ * Ele aparece depois que os botões do topo saem da tela e some na seção
+ * de contato, onde o WhatsApp já está à vista.
+ */
+function shouldShowWhatsappFloat({ heroCtaVisible, contactVisible }) {
+  return !heroCtaVisible && !contactVisible;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const root = document.documentElement;
   const body = document.body;
@@ -29,7 +38,8 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- Menu mobile ---------- */
   const menuToggle = document.getElementById('menu-toggle');
   const navList = document.getElementById('nav-list');
-  const mobileQuery = window.matchMedia('(max-width: 960px)');
+  const mobileQuery = window.matchMedia('(max-width: 959.98px)');
+  const isMenuOpen = () => navList.classList.contains('open');
 
   const setMenu = (open) => {
     navList.classList.toggle('open', open);
@@ -39,13 +49,13 @@ document.addEventListener('DOMContentLoaded', () => {
     setIcon(menuToggle, open ? 'xmark' : 'bars');
   };
 
-  menuToggle.addEventListener('click', () => setMenu(!navList.classList.contains('open')));
+  menuToggle.addEventListener('click', () => setMenu(!isMenuOpen()));
   navList.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('click', (e) => {
-    if (navList.classList.contains('open') && !navList.contains(e.target) && !menuToggle.contains(e.target)) setMenu(false);
+    if (isMenuOpen() && !navList.contains(e.target) && !menuToggle.contains(e.target)) setMenu(false);
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && navList.classList.contains('open')) {
+    if (e.key === 'Escape' && isMenuOpen()) {
       setMenu(false);
       menuToggle.focus();
     }
@@ -53,76 +63,67 @@ document.addEventListener('DOMContentLoaded', () => {
   // Fecha o menu se a tela crescer (girar o celular, redimensionar a janela)
   mobileQuery.addEventListener('change', (e) => { if (!e.matches) setMenu(false); });
 
-  /* ---------- Rolagem: sombra no cabeçalho e "voltar ao topo" ---------- */
-  const backToTop = document.getElementById('back-to-top');
-  const onScroll = () => {
-    const y = window.scrollY;
-    header.classList.toggle('scrolled', y > 10);
-    backToTop.classList.toggle('is-visible', y > 700);
-  };
+  /* ---------- Linha sob o cabeçalho ao rolar ---------- */
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- Observadores (seção ativa, animações, WhatsApp) ---------- */
+  /* ---------- Seção ativa no menu e botão flutuante do WhatsApp ---------- */
   const navLinks = [...navList.querySelectorAll('a[href^="#"]:not(.btn)')];
   const sections = navLinks
     .map((a) => document.querySelector(a.getAttribute('href')))
     .filter(Boolean);
-  const reveals = document.querySelectorAll('.reveal');
+  const heroActions = document.querySelector('.hero-actions');
   const contactSection = document.getElementById('contato');
   const whatsappFloat = document.getElementById('whatsapp-float');
 
+  const setActive = (id) => {
+    navLinks.forEach((a) => {
+      const active = a.getAttribute('href') === `#${id}`;
+      a.classList.toggle('active', active);
+      if (active) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  };
+
+  const floatState = { heroCtaVisible: true, contactVisible: false };
+  const updateFloat = () => {
+    whatsappFloat.classList.toggle('is-shown', Boolean(shouldShowWhatsappFloat(floatState)));
+  };
+
   if ('IntersectionObserver' in window) {
-    // Destaca no menu a seção que está na tela
+    // Destaca no menu a seção que está no meio da tela
+    const middle = { rootMargin: '-45% 0px -50% 0px' };
     const sectionObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navLinks.forEach((a) => {
-            const active = a.getAttribute('href') === `#${entry.target.id}`;
-            a.classList.toggle('active', active);
-            if (active) a.setAttribute('aria-current', 'true');
-            else a.removeAttribute('aria-current');
-          });
-        }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
+      entries.forEach((entry) => { if (entry.isIntersecting) setActive(entry.target.id); });
+    }, middle);
     sections.forEach((s) => sectionObserver.observe(s));
 
-    // Limpa o destaque quando a pessoa está no topo ou no contato
+    // Seções que não estão no menu limpam o destaque
     const clearObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navLinks.forEach((a) => { a.classList.remove('active'); a.removeAttribute('aria-current'); });
-        }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    ['inicio', 'contato'].forEach((id) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) setActive(null); });
+    }, middle);
+    ['inicio', 'diferenciais', 'contato'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) clearObserver.observe(el);
     });
 
-    // Animação ao aparecer na tela
-    const revealObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach((el) => revealObserver.observe(el));
+    // Botões do topo à vista? (descontando a altura do cabeçalho fixo)
+    new IntersectionObserver(([entry]) => {
+      floatState.heroCtaVisible = entry.isIntersecting;
+      updateFloat();
+    }, { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` }).observe(heroActions);
 
-    // Esconde o WhatsApp flutuante na seção de contato (lá ele já aparece)
-    const contactObserver = new IntersectionObserver(([entry]) => {
-      whatsappFloat.classList.toggle('is-hidden', entry.isIntersecting);
-      backToTop.classList.toggle('is-low', entry.isIntersecting);
-    }, { threshold: 0.15 });
-    contactObserver.observe(contactSection);
+    // Contato à vista?
+    new IntersectionObserver(([entry]) => {
+      floatState.contactVisible = entry.isIntersecting;
+      updateFloat();
+    }, { rootMargin: '0px 0px -25% 0px' }).observe(contactSection);
   } else {
-    reveals.forEach((el) => el.classList.add('visible'));
+    whatsappFloat.classList.add('is-shown');
   }
 
-  /* ---------- FAQ: abre um item por vez ---------- */
+  /* ---------- Dúvidas: abre uma por vez ---------- */
   const faqItems = document.querySelectorAll('.faq details');
   faqItems.forEach((item) => {
     item.addEventListener('toggle', () => {
@@ -139,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const servicoSelect = document.getElementById('servico');
   const phone = document.getElementById('telefone');
 
-  // "Quero este serviço": já deixa o serviço selecionado no formulário
+  // "Pedir orçamento de ...": já deixa o serviço selecionado no formulário
   document.querySelectorAll('[data-servico]').forEach((link) => {
     link.addEventListener('click', () => {
       servicoSelect.value = link.dataset.servico;
@@ -192,7 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const showStatus = (msg, type) => {
     status.textContent = msg;
-    status.className = `form-status ${type}`;
+    status.className = `form-status ${type}`.trim();
   };
 
   form.addEventListener('submit', async (e) => {
