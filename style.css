@@ -553,6 +553,22 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .reason h3 { font-size: 1.125rem; letter-spacing: -0.01em; }
 .reason p { margin-top: 6px; color: var(--muted); }
 
+/* ---------- Convite para contato no meio da página ---------- */
+.cta-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.cta-inline p { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; color: var(--text); }
+
+@media (min-width: 960px) {
+  .cta-inline { margin-top: 56px; }
+}
+
 .tech { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
 .tech h3 { font-size: 1rem; letter-spacing: 0; }
 .tech-list {

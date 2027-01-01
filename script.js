@@ -1,10 +1,11 @@
 /*
  * Quando mostrar o botão flutuante do WhatsApp.
- * Ele aparece depois que os botões do topo saem da tela e some na seção
- * de contato, onde o WhatsApp já está à vista.
+ * Ele aparece depois que os botões do topo saem da tela e some onde outro
+ * botão de WhatsApp já está à vista: nos convites do meio da página e na
+ * seção de contato. Assim ele nunca fica por cima de outro botão igual.
  */
-function shouldShowWhatsappFloat({ heroCtaVisible, contactVisible }) {
-  return !heroCtaVisible && !contactVisible;
+function shouldShowWhatsappFloat({ heroCtaVisible, contactVisible, inlineCtaVisible }) {
+  return !heroCtaVisible && !contactVisible && !inlineCtaVisible;
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -86,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
-  const floatState = { heroCtaVisible: true, contactVisible: false };
+  const floatState = { heroCtaVisible: true, contactVisible: false, inlineCtaVisible: false };
   const updateFloat = () => {
     whatsappFloat.classList.toggle('is-shown', Boolean(shouldShowWhatsappFloat(floatState)));
   };
@@ -119,6 +120,18 @@ document.addEventListener('DOMContentLoaded', () => {
       floatState.contactVisible = entry.isIntersecting;
       updateFloat();
     }, { rootMargin: '0px 0px -25% 0px' }).observe(contactSection);
+
+    // O botão de algum convite do meio da página está à vista?
+    const visibleInline = new Set();
+    const inlineObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visibleInline.add(entry.target);
+        else visibleInline.delete(entry.target);
+      });
+      floatState.inlineCtaVisible = visibleInline.size > 0;
+      updateFloat();
+    }, { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` });
+    document.querySelectorAll('.cta-inline .btn').forEach((el) => inlineObserver.observe(el));
   } else {
     whatsappFloat.classList.add('is-shown');
   }
