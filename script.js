@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const clearObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => { if (entry.isIntersecting) setActive(null); });
     }, middle);
-    ['inicio', 'diferenciais', 'contato'].forEach((id) => {
+    ['inicio', 'projetos', 'diferenciais', 'contato'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) clearObserver.observe(el);
     });
