@@ -444,6 +444,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hero-index a { color: var(--text); transition: color 0.2s var(--ease); }
 .hero-index a:hover { color: var(--cyan); }
 
+/* Celular: duas linhas equilibradas, "Sites / Sistemas" e
+   "Automações / Consultoria". Os quatro itens só cabem numa linha a
+   partir de uns 455 px. Um item vazio de largura total força a quebra
+   depois de "Sistemas"; a ordem visual continua a mesma do HTML. */
+@media (max-width: 479.98px) {
+  .hero-index .slash-row { row-gap: 4px; } /* a linha vazia fica entre dois vãos de 4 px */
+  .hero-index .slash-row::after { content: ""; flex-basis: 100%; order: 1; }
+  .hero-index .slash-row li:nth-child(n + 3) { order: 2; }
+}
+
 @media (max-width: 639.98px) {
   .hero-actions .btn { width: 100%; }
 }
