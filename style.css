@@ -712,8 +712,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ---------- Como trabalhamos (sequência real, por isso numerada) ---------- */
 .steps { display: grid; gap: 40px 32px; }
-.step { padding-top: 24px; border-top: 2px solid var(--line); }
-.step:first-child { border-top-color: var(--link); }
+.step { padding-top: 24px; border-top: 2px solid var(--line); } /* a mesma linha nos quatro passos */
 .step-num {
   display: block;
   margin-bottom: 24px;
