@@ -454,6 +454,25 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .hero-index { margin-top: 112px; }
 }
 
+/* Tela de exemplo no topo: no celular e no tablet, depois dos botões */
+.demo.hero-demo { max-width: 34rem; margin-top: 48px; }
+
+/* A partir de 1024 px: texto à esquerda, tela à direita, faixa embaixo */
+@media (min-width: 1024px) {
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    align-items: center;
+    column-gap: 56px;
+  }
+  .hero-title {
+    max-width: none;
+    font-size: clamp(3rem, 0.85rem + 3.37vw, 4rem); /* até três linhas */
+  }
+  .demo.hero-demo { max-width: none; margin-top: 0; }
+  .hero-index { grid-column: 1 / -1; }
+}
+
 /* Única animação do site: a entrada do topo */
 @media (prefers-reduced-motion: no-preference) {
   .hero-title,
