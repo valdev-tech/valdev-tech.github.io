@@ -26,7 +26,7 @@
   --page-line: #dde3eb;
   --page-line-strong: #b9c3d0;
   --page-field: #ffffff;
-  --page-field-line: #c5cedb;
+  --page-field-line: #7c8798;   /* borda dos campos: 3,6:1 sobre o branco */
   --page-link: var(--teal);
   --page-link-hover: var(--teal-hover);
   --page-error: #c62828;
@@ -71,7 +71,7 @@
   --page-line: #1d2636;
   --page-line-strong: #364152;
   --page-field: #0a0f1b;
-  --page-field-line: #2b3648;
+  --page-field-line: #64748b;   /* 4,0:1 sobre o campo e 3,7:1 sobre o painel */
   --page-link: var(--cyan);
   --page-link-hover: var(--cyan-hover);
   --page-error: #f87171;
@@ -873,11 +873,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .field textarea:focus {
   outline: none;
   border-color: var(--link);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--link) 22%, transparent);
+  /* borda de 2 px na cor do link + halo: o foco se destaca da borda cinza */
+  box-shadow: 0 0 0 1px var(--link), 0 0 0 4px color-mix(in srgb, var(--link) 22%, transparent);
 }
 .field .invalid,
 .field .invalid:focus { border-color: var(--page-error); }
-.field .invalid:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--page-error) 20%, transparent); }
+.field .invalid:focus { box-shadow: 0 0 0 1px var(--page-error), 0 0 0 4px color-mix(in srgb, var(--page-error) 20%, transparent); }
 
 .field-error { display: block; margin-top: 6px; color: var(--page-error); font-size: 0.8125rem; font-weight: 500; }
 .field-error:empty { display: none; }
