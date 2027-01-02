@@ -466,6 +466,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* Tela de exemplo no topo: no celular e no tablet, depois dos botões */
 .demo.hero-demo { max-width: 34rem; margin-top: 48px; }
+@media (max-width: 1023.98px) {
+  .hero-index { margin-top: 48px; } /* o mesmo espaço acima e abaixo da tela */
+}
 
 /* A partir de 1024 px: texto à esquerda, tela à direita, faixa embaixo */
 @media (min-width: 1024px) {
@@ -510,7 +513,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
   letter-spacing: -0.03em;
 }
 .section-head p { margin-top: 16px; font-size: 1.125rem; color: var(--muted); }
-.section-head .section-note { margin-top: 24px; font-size: 0.9375rem; }
 .section-head + * { margin-top: 40px; }
 
 /* Duas colunas: título fixo à esquerda, conteúdo à direita */
@@ -700,6 +702,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .solution dt { font-size: 1.125rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
 .solution dd { margin-top: 6px; color: var(--muted); }
 
+/* Convite no fim da lista: quem leu as soluções já encontra o próximo passo */
+.section-note { margin-top: 24px; font-size: 0.9375rem; color: var(--muted); }
+
 @media (min-width: 768px) {
   .solution {
     display: grid;
@@ -724,6 +729,18 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .step h3 { font-size: 1.125rem; letter-spacing: -0.01em; }
 .step p { margin-top: 8px; color: var(--muted); }
+
+/* Celular: o número fica ao lado do título, e a seção encurta */
+@media (max-width: 639.98px) {
+  .steps { row-gap: 32px; }
+  .step {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    column-gap: 12px;
+  }
+  .step-num { grid-row: 1 / span 2; margin: 0; font-size: 2rem; }
+  .step h3, .step p { grid-column: 2; }
+}
 
 @media (min-width: 640px) {
   .steps { grid-template-columns: repeat(2, 1fr); }
