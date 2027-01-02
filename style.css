@@ -76,7 +76,7 @@
   --page-link-hover: var(--cyan-hover);
   --page-error: #f87171;
   --page-success: #4ade80;
-  --contact-bg: #0d1320;
+  --contact-bg: #0e3a47; /* fundo próprio: o contato não se perde entre as seções */
 }
 
 /* Cores usadas pelos componentes: seguem a página... */
@@ -794,6 +794,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ---------- Contato ---------- */
 .contact { background: var(--contact-bg); }
+
+/* No tema escuro, as linhas do contato partem do fundo azul-petróleo */
+[data-theme="dark"] .contact {
+  --line: color-mix(in srgb, var(--dark-text) 16%, var(--contact-bg));
+  --line-strong: color-mix(in srgb, var(--dark-text) 30%, var(--contact-bg));
+}
 
 .contact-list { margin-top: 32px; border-top: 1px solid var(--line); }
 .contact-list li { border-bottom: 1px solid var(--line); }
